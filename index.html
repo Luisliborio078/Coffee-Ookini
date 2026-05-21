@@ -1,0 +1,549 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ookini — Café de Especialidad</title>
+
+  <!-- OWASP A05: Security Misconfiguration — cabeceras de seguridad via meta -->
+  <!-- En producción, estas cabeceras deben configurarse en el servidor HTTP -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+                 font-src 'self' https://fonts.gstatic.com;
+                 script-src 'self' 'unsafe-inline';
+                 img-src 'self' data: blob:;
+                 connect-src 'none';
+                 frame-ancestors 'none';
+                 base-uri 'self';
+                 form-action 'self';">
+  <!-- OWASP A05: Prevenir clickjacking -->
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <!-- OWASP A05: Prevenir MIME sniffing -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=(), payment=()">
+
+  <meta name="description" content="Ookini, café de especialidad. Métodos de filtrado lento, cata semanal y prensa francesa walk-in. Reserva tu taza.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVEGACIÓN
+══════════════════════════════════════════ -->
+<nav id="navbar" aria-label="Navegación principal">
+  <a href="#inicio" class="nav-logo" aria-label="Ookini — inicio">Ookini<span>.</span></a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#metodos">Métodos</a></li>
+    <li><a href="#sobre-nosotros">Nuestra historia</a></li>
+    <li><a href="#reservas">Reservar</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#reservas" class="nav-cta">Reservar ahora</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero" id="inicio" aria-labelledby="hero-heading">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-orbs">
+      <div class="hero-orb"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-orb"></div>
+    </div>
+  </div>
+
+  <div class="hero-kanji" aria-hidden="true">おおきに</div>
+
+  <div class="container">
+    <div class="hero-content">
+      <p class="hero-pretag">Café de Especialidad</p>
+      <h1 id="hero-heading">Ookini</h1>
+      <p class="hero-sub">Cada taza, una expresión de gratitud.</p>
+      <p class="hero-desc">
+        Preparaciones de origen único con métodos seleccionados para honrar el trabajo de los productores y la complejidad de cada grano.
+      </p>
+      <div class="hero-actions">
+        <a href="#reservas" class="btn btn-primary">Reservar una taza</a>
+        <a href="#metodos"  class="btn btn-outline-white">Conocer los métodos</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <span>Descubrir</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FRANJA DE CARACTERÍSTICAS
+══════════════════════════════════════════ -->
+<div class="features-strip" role="region" aria-label="Características principales">
+  <div class="container">
+    <div class="features-inner">
+      <div class="feature-item">
+        <div class="feature-icon" aria-hidden="true">☕</div>
+        <div class="feature-text">
+          Origen único
+          <span>Trazabilidad completa</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon" aria-hidden="true">🍃</div>
+        <div class="feature-text">
+          Métodos lentos
+          <span>Paciencia y precisión</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon" aria-hidden="true">🫶</div>
+        <div class="feature-text">
+          Máx. 50 tazas / día
+          <span>Preparación especializada</span>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon" aria-hidden="true">🌿</div>
+        <div class="feature-text">
+          Cata semanal
+          <span>Solo 8 cupos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SOBRE EL NOMBRE
+══════════════════════════════════════════ -->
+<section class="about" id="sobre-nosotros" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-visual fade-in" aria-hidden="true">
+        <div class="about-card">
+          <div class="about-badge">Dialecto Kansai · Japonés</div>
+          <div class="about-card-kanji">おおきに</div>
+          <div class="about-card-word">Ookini</div>
+          <div class="about-card-phonetic">/ oː · ki · ni /</div>
+          <div class="about-card-meaning">"Muchas gracias"</div>
+        </div>
+      </div>
+
+      <div class="about-text fade-in">
+        <p class="label-section">Nuestra historia</p>
+        <h2 id="about-heading">El nombre que nos define</h2>
+        <p>
+          <em>Ookini</em> (おおきに) es la forma de decir "muchas gracias" en el dialecto Kansai del japonés, hablado en Osaka y Kioto. A diferencia del formal <em>arigatou gozaimasu</em>, ookini lleva la calidez de lo cotidiano: un agradecimiento que nace del corazón.
+        </p>
+        <p>
+          Elegimos este nombre porque cada taza es un intercambio de gratitud: al productor que cultivó el grano con dedicación, al tostador que reveló su carácter, y a ti, que confías en nosotros para prepararlo.
+        </p>
+        <p>
+          Los métodos japoneses —el V60, el Kyoto drip— nos acompañan en esa filosofía: la lentitud como forma de respeto, la atención como expresión de cuidado.
+        </p>
+        <a href="#reservas" class="btn btn-dark">Vivir la experiencia</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     MÉTODOS
+══════════════════════════════════════════ -->
+<section class="metodos" id="metodos" aria-labelledby="metodos-heading">
+  <div class="container">
+
+    <div class="metodos-header fade-in">
+      <p class="label-section">Preparaciones</p>
+      <h2 id="metodos-heading">Nuestros métodos</h2>
+      <p>Cada preparación cuenta una historia diferente en la taza. Seleccionamos métodos que exigen paciencia y revelan la complejidad del café de especialidad.</p>
+    </div>
+
+    <div class="metodos-grid">
+
+      <!-- V60 -->
+      <article class="metodo-card fade-in" aria-label="V60, método especial con reserva">
+        <div class="metodo-num" aria-hidden="true">01</div>
+        <span class="metodo-badge badge-reserva">Con reserva</span>
+        <h3 class="metodo-name">V60</h3>
+        <p class="metodo-desc">
+          El goteo en cono hace que el agua fluya en espiral, extrayendo notas delicadas y transparentes. Un método que celebra los cafés de alta acidez y floral.
+        </p>
+        <div class="metodo-footer">
+          <div>
+            <div class="metodo-price">$5 <span class="metodo-price-unit">/ taza</span></div>
+          </div>
+          <div class="metodo-limits">
+            Máx. 2 tazas / persona<br>50 tazas totales / día
+          </div>
+        </div>
+      </article>
+
+      <!-- Kyoto Drip -->
+      <article class="metodo-card fade-in" aria-label="Kyoto Drip, método especial con reserva">
+        <div class="metodo-num" aria-hidden="true">02</div>
+        <span class="metodo-badge badge-reserva">Con reserva</span>
+        <h3 class="metodo-name">Kyoto Drip</h3>
+        <p class="metodo-desc">
+          La destilación en frío gota a gota puede durar horas. El resultado: una concentración suave y sedosa, sin acidez, con profundidades que el calor no alcanza.
+        </p>
+        <div class="metodo-footer">
+          <div>
+            <div class="metodo-price">$7 <span class="metodo-price-unit">/ taza</span></div>
+          </div>
+          <div class="metodo-limits">
+            Máx. 2 tazas / persona<br>50 tazas totales / día
+          </div>
+        </div>
+      </article>
+
+      <!-- Siphon -->
+      <article class="metodo-card fade-in" aria-label="Siphon, método especial con reserva">
+        <div class="metodo-num" aria-hidden="true">03</div>
+        <span class="metodo-badge badge-reserva">Con reserva</span>
+        <h3 class="metodo-name">Siphon</h3>
+        <p class="metodo-desc">
+          Presión de vapor y vacío en un método tan teatral como preciso. Un café limpio, brillante, de aromas intensos y final prolongado.
+        </p>
+        <div class="metodo-footer">
+          <div>
+            <div class="metodo-price">$8 <span class="metodo-price-unit">/ taza</span></div>
+          </div>
+          <div class="metodo-limits">
+            Máx. 2 tazas / persona<br>50 tazas totales / día
+          </div>
+        </div>
+      </article>
+
+      <!-- Prensa Francesa -->
+      <article class="metodo-card card-dark fade-in" aria-label="Prensa Francesa, walk-in sin reserva">
+        <div class="metodo-num" aria-hidden="true">04</div>
+        <span class="metodo-badge badge-walkin">Walk-in · Sin reserva</span>
+        <h3 class="metodo-name">Prensa Francesa</h3>
+        <p class="metodo-desc">
+          Inmersión completa que produce un café con cuerpo, textura y personalidad. Sin cita previa, disponible hasta el cierre. La forma más accesible de comenzar.
+        </p>
+        <div class="metodo-footer">
+          <div>
+            <div class="metodo-price">$3 <span class="metodo-price-unit">/ taza</span></div>
+          </div>
+          <div class="metodo-limits">Sin límite por persona</div>
+        </div>
+      </article>
+
+      <!-- Cata Semanal -->
+      <article class="metodo-card card-span2 fade-in" aria-label="Cata semanal, requiere reserva">
+        <div class="cata-inner">
+          <div>
+            <div class="metodo-num" aria-hidden="true">05</div>
+            <span class="metodo-badge badge-cata">Semanal · Con reserva</span>
+            <h3 class="metodo-name">Cata Semanal</h3>
+            <p class="metodo-desc">
+              Una vez por semana abrimos ocho cupos para una experiencia de cata guiada. Degustaciones múltiples, conversación profunda y el placer de entender el café desde otra perspectiva.
+            </p>
+          </div>
+          <div>
+            <div class="cata-cta">
+              <div>
+                <div class="metodo-price">$25 <span class="metodo-price-unit">/ persona</span></div>
+                <div class="cata-includes">Incluye varias degustaciones</div>
+              </div>
+              <div class="metodo-limits">
+                Solo 8 cupos por sesión<br>
+                Una sesión por semana
+              </div>
+              <a href="#reservas" class="btn btn-primary">
+                Reservar cata
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     RESERVAS
+══════════════════════════════════════════ -->
+<section class="reservas" id="reservas" aria-labelledby="reservas-heading">
+  <div class="container">
+    <div class="reservas-grid">
+
+      <!-- Información lateral -->
+      <div class="reservas-info fade-in">
+        <p class="label-section">Reservaciones</p>
+        <h2 id="reservas-heading">Asegura tu taza</h2>
+        <p>
+          Los métodos especiales tienen cupo limitado. Reserva con anticipación para garantizar tu lugar y vivir la experiencia completa de Ookini.
+        </p>
+
+        <div class="avail-box" role="region" aria-label="Información de disponibilidad">
+          <div class="avail-row">
+            <span class="av-label">Tazas especiales / día</span>
+            <span class="av-val">Máx. 50</span>
+          </div>
+          <div class="avail-row">
+            <span class="av-label">Tazas por persona / día</span>
+            <span class="av-val">Máx. 2</span>
+          </div>
+          <div class="avail-row">
+            <span class="av-label">Cupos de cata / sesión</span>
+            <span class="av-val">8 personas</span>
+          </div>
+          <div class="avail-row">
+            <span class="av-label">Prensa Francesa</span>
+            <span class="av-val">Sin límite · Walk-in</span>
+          </div>
+        </div>
+
+        <p class="info-disclaimer">
+          * Las reservas son gestionadas manualmente. Recibirás confirmación por correo dentro de las próximas 24 horas hábiles.
+        </p>
+      </div>
+
+      <!-- Formulario -->
+      <div class="fade-in">
+        <div class="form-wrapper">
+
+          <!-- Pantalla del formulario -->
+          <div id="formScreen">
+            <h3 class="form-title">Nueva reserva</h3>
+
+            <form id="reservaForm" novalidate aria-label="Formulario de reserva">
+
+              <!-- Tipo de experiencia -->
+              <div class="form-group">
+                <label class="form-label" for="tipo">Tipo de experiencia</label>
+                <div class="select-wrap">
+                  <select class="form-select" id="tipo" name="tipo"
+                          required aria-required="true"
+                          aria-describedby="tipo-err">
+                    <option value="">— Selecciona una opción —</option>
+                    <option value="especial">Método especial (V60 · Kyoto Drip · Siphon)</option>
+                    <option value="cata">Cata semanal</option>
+                  </select>
+                </div>
+                <div class="form-error-msg" id="tipo-err" role="alert"></div>
+              </div>
+
+              <!-- Método específico (solo para especial) -->
+              <div class="form-group" id="metodo-group" style="display:none;">
+                <label class="form-label" for="metodo">Método de preparación</label>
+                <div class="select-wrap">
+                  <select class="form-select" id="metodo" name="metodo"
+                          aria-describedby="metodo-err">
+                    <option value="">— Selecciona un método —</option>
+                    <option value="v60">V60 — $5 por taza</option>
+                    <option value="kyoto">Kyoto Drip — $7 por taza</option>
+                    <option value="siphon">Siphon — $8 por taza</option>
+                  </select>
+                </div>
+                <div class="form-error-msg" id="metodo-err" role="alert"></div>
+              </div>
+
+              <!-- Tarjeta de información dinámica -->
+              <div class="info-card" id="infoCard" role="status" aria-live="polite">
+                <div class="info-card-title" id="ic-title"></div>
+                <div class="info-card-row">
+                  <span class="ic-label">Precio</span>
+                  <span class="ic-val" id="ic-price"></span>
+                </div>
+                <div class="info-card-row">
+                  <span class="ic-label" id="ic-limit-label"></span>
+                  <span class="ic-val" id="ic-limit-val"></span>
+                </div>
+              </div>
+
+              <!-- Fecha -->
+              <div class="form-group" id="fecha-group" style="display:none;">
+                <label class="form-label" for="fecha">Fecha</label>
+                <input type="date" class="form-input" id="fecha" name="fecha"
+                       required aria-required="true"
+                       aria-describedby="fecha-err fecha-hint">
+                <div class="form-error-msg" id="fecha-err" role="alert"></div>
+                <div id="fecha-hint"></div>
+              </div>
+
+              <!-- Cantidad -->
+              <div class="form-group" id="cantidad-group" style="display:none;">
+                <label class="form-label" for="cantidad" id="cantidad-label">Número de tazas</label>
+                <div class="select-wrap">
+                  <select class="form-select" id="cantidad" name="cantidad"
+                          aria-labelledby="cantidad-label"
+                          aria-describedby="cantidad-err">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                  </select>
+                </div>
+                <div class="form-error-msg" id="cantidad-err" role="alert"></div>
+              </div>
+
+              <!-- Nombre y correo -->
+              <div class="form-group" id="datos-group" style="display:none;">
+                <div class="form-row">
+                  <div>
+                    <label class="form-label" for="nombre">Nombre</label>
+                    <input type="text" class="form-input" id="nombre" name="nombre"
+                           placeholder="Tu nombre"
+                           required aria-required="true"
+                           aria-describedby="nombre-err"
+                           maxlength="100"
+                           autocomplete="name">
+                    <div class="form-error-msg" id="nombre-err" role="alert"></div>
+                  </div>
+                  <div>
+                    <label class="form-label" for="email">Correo electrónico</label>
+                    <input type="email" class="form-input" id="email" name="email"
+                           placeholder="tu@correo.com"
+                           required aria-required="true"
+                           aria-describedby="email-err"
+                           maxlength="254"
+                           autocomplete="email">
+                    <div class="form-error-msg" id="email-err" role="alert"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Nota informativa -->
+              <div class="form-note" id="form-note">
+                Tu reserva quedará pendiente de confirmación. Te escribiremos al correo para coordinar el pago.
+              </div>
+
+              <button type="submit" class="btn-submit" id="submitBtn" disabled>
+                Enviar solicitud de reserva
+              </button>
+
+            </form>
+          </div>
+
+          <!-- Pantalla de confirmación -->
+          <div class="confirm-screen" id="confirmScreen" role="status" aria-live="polite">
+            <div class="confirm-icon" aria-hidden="true">✓</div>
+            <h3>¡Solicitud enviada!</h3>
+            <p>Confirmaremos tu reserva por correo dentro de las próximas 24 horas.</p>
+
+            <div class="confirm-summary" id="confirmSummary" aria-label="Resumen de tu reserva">
+              <!-- generado por JS con textContent — sin riesgo de XSS -->
+            </div>
+
+            <button class="btn-otra" id="btnOtra">
+              Hacer otra reserva
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CONTACTO
+══════════════════════════════════════════ -->
+<section class="contacto" id="contacto" aria-labelledby="contacto-heading">
+  <div class="container">
+    <div class="contacto-grid">
+
+      <div class="contacto-info fade-in">
+        <p class="label-section">Visítanos</p>
+        <h2 id="contacto-heading">Encuéntranos</h2>
+        <p>Para reservas y consultas, escríbenos directamente. Estamos listos para recibirte.</p>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">📍</div>
+            <div class="contact-detail">
+              <div class="cd-label">Dirección</div>
+              <div class="cd-val">Tu dirección aquí · Ciudad</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">✉️</div>
+            <div class="contact-detail">
+              <div class="cd-label">Correo para reservas</div>
+              <div class="cd-val">reservas@ookini.cafe</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">📞</div>
+            <div class="contact-detail">
+              <div class="cd-label">Teléfono · WhatsApp</div>
+              <div class="cd-val">+XX XXX XXX XXXX</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hours-wrap">
+          <div class="hours-card">
+            <div class="hours-card-label">Lunes a Viernes</div>
+            <div class="hours-card-time">8:00 — 18:00</div>
+            <div class="hours-card-days">Walk-in y reservas</div>
+          </div>
+          <div class="hours-card">
+            <div class="hours-card-label">Sábado y Domingo</div>
+            <div class="hours-card-time">9:00 — 15:00</div>
+            <div class="hours-card-days">Walk-in y cata semanal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-in">
+        <div class="map-box" role="img" aria-label="Mapa de ubicación — próximamente">
+          <div class="map-box-icon" aria-hidden="true">🗺️</div>
+          <p>Mapa de ubicación<br><small>Agrega tu dirección para activarlo</small></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="f-logo">Ookini<span>.</span></div>
+        <div class="f-sub">Café de Especialidad</div>
+      </div>
+      <div class="footer-copy">
+        <div>© <span id="year"></span> Ookini. Todos los derechos reservados.</div>
+        <div>おおきに — Muchas gracias.</div>
+      </div>
+      <nav class="footer-nav" aria-label="Navegación secundaria">
+        <a href="#metodos">Métodos</a>
+        <a href="#sobre-nosotros">Historia</a>
+        <a href="#reservas">Reservar</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>

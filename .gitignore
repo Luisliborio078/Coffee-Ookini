@@ -1,0 +1,94 @@
+# ─── Sistema operativo ────────────────────────────────────────
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+
+# ─── Editores e IDEs ──────────────────────────────────────────
+
+# VS Code
+.vscode/
+!.vscode/extensions.json
+
+# JetBrains (WebStorm, IntelliJ…)
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim / Neovim
+*.swp
+*.swo
+Session.vim
+
+# Emacs
+\#*\#
+.#*
+
+# ─── Variables de entorno y secretos ─────────────────────────
+
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+*.pem
+*.key
+secrets.json
+config.local.js
+
+# ─── Node.js (por si se agrega tooling en el futuro) ─────────
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ─── Herramientas de build / bundlers ────────────────────────
+
+dist/
+build/
+out/
+.cache/
+.parcel-cache/
+.vite/
+.turbo/
+
+# ─── Logs ────────────────────────────────────────────────────
+
+logs/
+*.log
+
+# ─── Tests y cobertura ───────────────────────────────────────
+
+coverage/
+.nyc_output/
+
+# ─── Temporales y backups ────────────────────────────────────
+
+*.tmp
+*.bak
+*.orig
+*.rej
